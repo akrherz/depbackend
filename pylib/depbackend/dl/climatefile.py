@@ -113,9 +113,9 @@ order by geom <-> ST_Point(:lon, :lat, 4326) asc limit 1
             "scenario": query.scenario,
         },
     )
-    if res.rowcount == 0:
+    row = res.fetchone()
+    if row is None:
         return None, None
-    row = res.first()
     return row[0], row[1]
 
 

@@ -134,7 +134,7 @@ def application(environ, start_response):
     fmt = environ["format"]
 
     if fmt == "json":
-        headers = [("Content-Type", "application/vnd.geo+json")]
+        headers = [("Content-Type", "application/geo+json")]
     else:
         headers = [
             ("Content-Type", EXL),

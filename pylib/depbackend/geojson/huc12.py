@@ -66,7 +66,10 @@ def do(ts, ts2, domain):
                 "SELECT dep_version_label from scenario where scenario_id = 0"
             )
         )
-        dep_version_label = res.fetchone()[0]
+        dep_version_label = ""
+        row = res.fetchone()
+        if row is not None:
+            dep_version_label = row[0]
         res = conn.execute(
             sql_helper(
                 """
@@ -160,7 +163,7 @@ def get_mckey(environ):
 
 
 @iemapp(
-    content_type="application/vnd.geo+json",
+    content_type="application/geo+json",
     memcachekey=get_mckey,
     help=__doc__,
     schema=Schema,
@@ -171,6 +174,6 @@ def application(environ, start_response):
     ts = environ["date"]
     ts2 = environ["date2"]
     payload = do(ts, ts2, domain)
-    start_response("200 OK", [("Content-Type", "application/vnd.geo+json")])
+    start_response("200 OK", [("Content-Type", "application/geo+json")])
 
     return payload

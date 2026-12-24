@@ -9,7 +9,7 @@ dependencies:
   - pydantic
   - pygrib
   # DISCIPLINE DARYL
-  - pyiem >=1.28.1
+  - pyiem >=1.30.0
   - pytest
   - pytest-cov
   - rasterio
