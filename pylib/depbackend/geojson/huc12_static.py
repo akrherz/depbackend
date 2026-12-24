@@ -23,12 +23,12 @@ def do():
 
 
 @iemapp(
-    content_type="application/vnd.geo+json",
+    content_type="application/geo+json",
     memcachekey="/geojson/huc12.geojson",
     memcacheexpire=86400,
 )
 def application(_environ, start_response):
     """Do Fun things"""
     payload = do()
-    start_response("200 OK", [("Content-Type", "application/vnd.geo+json")])
+    start_response("200 OK", [("Content-Type", "application/geo+json")])
     return payload
